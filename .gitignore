@@ -1,0 +1,17 @@
+# Build output
+/target/
+
+# Coverage
+*.profraw
+
+# macOS
+.DS_Store
+
+# Agent worktrees (each has its own multi-gigabyte target/; remove after merging)
+/.claude/worktrees/
+
+# Private data from real use: recordings and logs never go into git.
+/recordings/
+/logs/
+
+# NOTE: Cargo.lock is committed on purpose.

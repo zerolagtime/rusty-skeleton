@@ -1,5 +1,15 @@
 # Contributing
 
+## Policy
+
+This project does not accept outside contributions. Pull requests, issues and patches
+from anyone other than the maintainers are closed without review. Report security
+problems privately through the repository's Security tab ("Report a vulnerability").
+
+The rest of this file is for the maintainers.
+
+## Before you start
+
 Read [docs/STATUS.md](docs/STATUS.md), [docs/RISKS.md](docs/RISKS.md) and
 [docs/architecture.md](docs/architecture.md) first. The reasons behind the rules are in
 [docs/LESSONS.md](docs/LESSONS.md).

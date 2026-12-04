@@ -1,8 +1,8 @@
 # CI: the same pre-commit hooks as local development (no drift), then release builds.
 #
-# Pin third-party actions to the full commit SHA of a release, with the tag in a trailing
-# comment, before the first push (the `@vN` tags below are placeholders). Dependabot keeps
-# them current (.github/dependabot.yml).
+# Actions are pinned to the full commit SHA of a release, with the tag in a trailing
+# comment; tags can be moved, SHAs cannot. Dependabot keeps them current
+# (.github/dependabot.yml).
 name: CI
 
 on:
@@ -24,6 +24,7 @@ env:
   CARGO_DENY_VERSION: 0.22.1
   CARGO_LLVM_COV_VERSION: 0.9.2
   TYPOS_VERSION: 1.52.2
+  PRE_COMMIT_VERSION: 4.7.0
 
 jobs:
   checks:
@@ -31,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to a commit SHA
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -40,17 +41,17 @@ jobs:
           rustup toolchain install
           rustc --version
 
-      - uses: Swatinem/rust-cache@v2 # TODO: pin to a commit SHA
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Install cargo-deny, cargo-llvm-cov, typos
-        uses: taiki-e/install-action@v2 # TODO: pin to a commit SHA
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }},cargo-llvm-cov@${{ env.CARGO_LLVM_COV_VERSION }},typos@${{ env.TYPOS_VERSION }}
 
-      - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
 
       - name: Install pre-commit
-        run: uv tool install pre-commit
+        run: uv tool install "pre-commit==${PRE_COMMIT_VERSION}"
 
       - name: Run pre-commit hooks (pre-commit stage)
         run: pre-commit run --all-files --show-diff-on-failure
@@ -72,11 +73,11 @@ jobs:
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to a commit SHA
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Install Rust toolchain from rust-toolchain.toml
         run: rustup toolchain install
-      - uses: Swatinem/rust-cache@v2 # TODO: pin to a commit SHA
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Build (release)
         run: cargo build --release --locked --workspace

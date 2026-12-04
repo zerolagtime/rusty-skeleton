@@ -5,13 +5,15 @@
 #   commit-msg: Conventional Commits
 #   pre-push:   coverage gate (>= 90% lines) and rustdoc with warnings denied
 #
-# Remote hook repos are pinned to their latest release tag.
+# Remote hook repos run on the developer's machine, so they are pinned to the commit SHA of
+# a release (tags can be moved); the tag is in the trailing comment. Update with
+# `pre-commit autoupdate --freeze`, keeping typos in step with CI and scripts/bootstrap.sh.
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -22,7 +24,7 @@ repos:
       - id: mixed-line-ending
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.5.0
+    rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8  # frozen: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
@@ -30,7 +32,7 @@ repos:
         args: [--strict, feat, fix, test, docs, refactor, chore, ci, build, perf, revert]
 
   - repo: https://github.com/crate-ci/typos
-    rev: v1.52.2
+    rev: 276087d9a4f06398b3e04825487805e2d7375888  # frozen: v1.52.2
     hooks:
       - id: typos
 

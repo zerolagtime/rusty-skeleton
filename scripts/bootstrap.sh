@@ -8,6 +8,7 @@ set -euo pipefail
 CARGO_DENY_VERSION="0.22.1"
 CARGO_LLVM_COV_VERSION="0.9.2"
 TYPOS_VERSION="1.52.2"
+PRE_COMMIT_VERSION="4.7.0"
 
 cd "$(dirname "$0")/.."
 
@@ -41,11 +42,11 @@ install_cargo_tool cargo-llvm-cov "$CARGO_LLVM_COV_VERSION" cargo-llvm-cov cargo
 install_cargo_tool typos-cli "$TYPOS_VERSION" typos typos --version
 
 # 3. pre-commit (Python), installed as an isolated uv tool.
-if command -v pre-commit >/dev/null 2>&1; then
-    info "pre-commit already installed ($(pre-commit --version))"
+if command -v pre-commit >/dev/null 2>&1 && pre-commit --version | grep -qF "$PRE_COMMIT_VERSION"; then
+    info "pre-commit $PRE_COMMIT_VERSION already installed"
 else
-    info "Installing pre-commit"
-    uv tool install pre-commit
+    info "Installing pre-commit $PRE_COMMIT_VERSION"
+    uv tool install "pre-commit==$PRE_COMMIT_VERSION"
 fi
 
 # 4. Git hooks: pre-commit, commit-msg and pre-push (see .pre-commit-config.yaml).

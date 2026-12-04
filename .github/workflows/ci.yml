@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to a commit SHA
+      - uses: actions/checkout@v7 # TODO: pin to a commit SHA
         with:
           persist-credentials: false
 
@@ -72,7 +72,7 @@ jobs:
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4 # TODO: pin to a commit SHA
+      - uses: actions/checkout@v7 # TODO: pin to a commit SHA
         with:
           persist-credentials: false
       - name: Install Rust toolchain from rust-toolchain.toml

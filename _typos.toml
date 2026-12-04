@@ -1,0 +1,13 @@
+# typos configuration. Reference:
+# https://github.com/crate-ci/typos/blob/master/docs/reference.md
+#
+# typos accepts both British and American spellings by default. Add a word here only
+# when it is right and typos is wrong; fix real typos instead.
+
+[files]
+extend-exclude = [
+    "Cargo.lock",
+    "LICENSE-*",
+]
+
+[default.extend-words]

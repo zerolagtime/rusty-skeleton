@@ -1,0 +1,18 @@
+[package]
+name = "skeleton-app"
+description = "The program: the only place where the crates are wired together."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "skeleton"
+path = "src/main.rs"
+
+[dependencies]
+skeleton-core = { path = "../../crates/core" }
+
+[lints]
+workspace = true

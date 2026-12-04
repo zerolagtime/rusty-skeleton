@@ -1,0 +1,18 @@
+[package]
+name = "skeleton-replay"
+description = "Replays a recording through the detector, to judge a change of tuning on real data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "replay"
+path = "src/main.rs"
+
+[dependencies]
+skeleton-core = { path = "../../crates/core" }
+
+[lints]
+workspace = true

@@ -1,0 +1,81 @@
+# Git hooks, run by the Python pre-commit framework (https://pre-commit.com).
+# No NodeJS hooks (docs/adr/0001). Set up with `scripts/bootstrap.sh`.
+#
+#   pre-commit: hygiene fixers, typos, cargo fmt/clippy/test/deny
+#   commit-msg: Conventional Commits
+#   pre-push:   coverage gate (>= 90% lines) and rustdoc with warnings denied
+#
+# Remote hook repos are pinned to their latest release tag.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: mixed-line-ending
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        # Scope is optional free text: the crate, e.g. `feat(core): ...`.
+        args: [--strict, feat, fix, test, docs, refactor, chore, ci, build, perf, revert]
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.52.2
+    hooks:
+      - id: typos
+
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all -- --check
+        language: system
+        pass_filenames: false
+        files: (\.rs|Cargo\.toml|Cargo\.lock|rustfmt\.toml|rust-toolchain\.toml)$
+
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --workspace --all-targets --all-features -- -D warnings
+        language: system
+        pass_filenames: false
+        files: (\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml)$
+
+      - id: cargo-test
+        name: cargo test
+        entry: cargo test --workspace --all-features
+        language: system
+        pass_filenames: false
+        files: (\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml)$
+
+      - id: cargo-deny
+        name: cargo deny
+        entry: cargo deny check
+        language: system
+        pass_filenames: false
+        files: (Cargo\.toml|Cargo\.lock|deny\.toml)$
+
+      - id: cargo-llvm-cov
+        name: coverage gate (>= 90% lines)
+        entry: scripts/coverage.sh 90
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+        files: (\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml)$
+
+      - id: cargo-doc
+        name: cargo doc (warnings denied)
+        entry: bash -c 'RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features'
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+        files: (\.rs|\.md|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml)$

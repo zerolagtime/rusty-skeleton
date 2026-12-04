@@ -47,7 +47,7 @@ jobs:
         with:
           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }},cargo-llvm-cov@${{ env.CARGO_LLVM_COV_VERSION }},typos@${{ env.TYPOS_VERSION }}
 
-      - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+      - uses: astral-sh/setup-uv@v7 # TODO: pin to a commit SHA
 
       - name: Install pre-commit
         run: uv tool install pre-commit

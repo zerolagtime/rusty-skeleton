@@ -48,7 +48,7 @@ jobs:
         with:
           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }},cargo-llvm-cov@${{ env.CARGO_LLVM_COV_VERSION }},typos@${{ env.TYPOS_VERSION }}
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install pre-commit
         run: uv tool install "pre-commit==${PRE_COMMIT_VERSION}"
